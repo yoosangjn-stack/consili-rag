@@ -195,7 +195,7 @@ class RegisterTest(TempDirCase):
         self.assertEqual(file_sha(path), sha)
 
     def test_register_refuses_when_other_doc_index_is_inconsistent(self):
-        """Regression (Codex review): doc A loses one FTS row, then registering doc B must not write."""
+        """Regression: doc A loses one FTS row, then registering doc B must not write."""
         db = self.connect()
         evidence.register(db, "synthetic", SYNTHETIC)
         db.execute("DELETE FROM evidence_fts WHERE doc_id='synthetic' AND line=3")

@@ -1,6 +1,6 @@
 """CLI output under a CP949 pipe (Windows Korean locale): JSON stays parseable, exit codes kept.
 
-Reproduces the Codex report: answer.py with a missing DB crashed with UnicodeEncodeError on '—'
+Reproduces the reported failure: answer.py with a missing DB crashed with UnicodeEncodeError on '—'
 (exit 1). Subprocess tests force PYTHONIOENCODING=cp949; in-process tests use a CP949 stream.
 """
 

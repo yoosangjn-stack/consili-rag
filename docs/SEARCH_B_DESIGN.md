@@ -1,7 +1,7 @@
 # 하이브리드 검색 B 설계 (v2)
 
 - tier: T1 — 로컬 SQLite 색인(영속 상태)을 만든다. 외부 발송·배포·실데이터 쓰기 없음.
-- 기준: `~/COS/docs/CONSTITUTION.md` 제0~5조, `AGENTS.md`. 작성 Claude Code, 검수 Codex(읽기 전용).
+- 기준: `~/COS/docs/CONSTITUTION.md` 제0~5조, `AGENTS.md`.
 - 근거 스파이크: 합성 8줄·질의 12개 FTS5 비교(두 글자 조각 + OR: 오탐 6 / 누락 0 / 정확 7, 오탐은 모두 기대 행보다 아래 순위).
 - v1 → v2 변경: 전환 dry-run 읽기 전용, `--apply` 명시적 쓰기 트랜잭션, 중복 키 검출, 짧은 읽기 트랜잭션, 실행 기록 확장, 모델 로딩/인코딩 실패 구분, AC10s 조건, AC12 이월, AC13 재정의.
 
@@ -83,7 +83,7 @@
 - `eval/test.json` 최종 20문항은 발제 제출물이다. 버전을 고정하고 튜닝·색인·프롬프트에서 제외한다. 이번 구현에서는 열람·실행하지 않는다.
 - 개발 10문항(답변 가능 8 + 근거 없음 2)은 AC10·AC13·AC14 측정용. 위치·형식 미확인.
 - 변경 파일: `src/evidence.py`, `src/vector_search.py`, 신규 `src/lexical_search.py`, `src/rrf.py`, `src/hybrid_search.py`, `src/search_errors.py`, `docs/ERROR_CODES.md`, `docs/SEARCH_B_DESIGN.md`, `CHANGELOG.md`.
-- 신규 테스트(구현자 작성, Codex 검수 통과 후 보호 목록): `tests/test_lexical.py`, `tests/test_rrf.py`, `tests/test_index_lifecycle.py`, `tests/test_hybrid.py`, `tests/test_vector_a_compat.py`, `tests/helpers.py`, `tests/fixtures/synthetic_ko_8.txt`, `tests/fixtures/legacy_schema.sql`. DB 파일은 커밋하지 않고 SQL로 만든다. 실행: `python3 -B -m unittest discover -s tests -v`.
+- 신규 테스트(구현자 작성, 검수 통과 후 보호 목록): `tests/test_lexical.py`, `tests/test_rrf.py`, `tests/test_index_lifecycle.py`, `tests/test_hybrid.py`, `tests/test_vector_a_compat.py`, `tests/helpers.py`, `tests/fixtures/synthetic_ko_8.txt`, `tests/fixtures/legacy_schema.sql`. DB 파일은 커밋하지 않고 SQL로 만든다. 실행: `python3 -B -m unittest discover -s tests -v`.
 - 기능 ID(`@feature`): F-A01 vector-baseline-a, F-B01 bigram-tokenizer, F-B02 fts-index-lifecycle, F-B03 lexical-candidates, F-B04 rrf-fuse, F-B05 hybrid-search-b.
 
 | 항목 | 태그 | 근거·조건 |
@@ -95,4 +95,4 @@
 | 잘못된 조항 인용 방지(AC12) | LATER | 답변 단계 |
 | 형태소 분석기 | NEVER(이번 범위) | 설치 필요 |
 
-미확인(확인 시점): 실제 E5·numpy·sentence_transformers 실행 환경(실제 검증 전), 개발 10문항 위치·형식(실제 검증 전), COS `gen_feature_map.py` 사용 가능 여부(Codex 검수 전), AGENTS.md 작업일지 위치(커밋 전), 큰 코퍼스의 정합성 검사 비용(실제 검증 시), `제N조의M` 표기(답변 단계 설계 시).
+미확인(확인 시점): 실제 E5·numpy·sentence_transformers 실행 환경(실제 검증 전), 개발 10문항 위치·형식(실제 검증 전), COS `gen_feature_map.py` 사용 가능 여부(검수 전), AGENTS.md 작업일지 위치(커밋 전), 큰 코퍼스의 정합성 검사 비용(실제 검증 시), `제N조의M` 표기(답변 단계 설계 시).

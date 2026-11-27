@@ -1,7 +1,7 @@
 # 재순위 검색 C 설계 (v1)
 
 - tier: T1. 로컬 SQLite를 읽기만 하고, 로컬 모델로 채점한다. 외부 호출과 쓰기는 없다.
-- 기준: `~/COS/docs/CONSTITUTION.md` 제1·3·4조, `AGENTS.md`. 작성은 Claude Code, 검수는 Codex.
+- 기준: `~/COS/docs/CONSTITUTION.md` 제1·3·4조, `AGENTS.md`.
 
 ## 0. 요구와 선택의 구분
 
