@@ -1,0 +1,10 @@
+{
+  "locked_at": "2026-11-23T17:06:32",
+  "dev_path": "eval/dev.json",
+  "dev_sha256": "8a3d7b8d9eac447c70489ff0b95ef916b84058228bd505ed4058578b2e6d748a",
+  "documents": {
+    "firm-policy": "fa6f558186292513c47b7dbd2fe97a34a8e66efc9892b8b271d38b24b1738576",
+    "firm-faq": "ca06180a35c8092149c0b6af41e85ba5cd4a79ac119ec7a34333acc803454974"
+  },
+  "note": "검색 실행 전에 고정한 정답표·문서 해시. 바뀌면 run이 거부된다."
+}

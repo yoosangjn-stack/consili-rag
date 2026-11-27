@@ -1,0 +1,44 @@
+{
+  "schema": "consili-frozen-dev-eval/v1",
+  "note": "Official frozen development-eval settings. Verified field by field by eval/frozen_eval.py before any DB, output or model load. No relock command exists.",
+  "entrypoint": "eval/frozen_eval.py",
+  "model": {
+    "name": "multilingual-e5-large",
+    "revision": "3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3",
+    "extra_allowed_dir": ".cache",
+    "files": {
+      "1_Pooling/config.json": "56c469dba9e31869bb7dfceb9b3d76ac06549d1ba869509d8eb4e8aeb31d62d1",
+      "config.json": "e42d98d0c211928d788467aa951000391017f647c76ca8ce2ef6dd8d0c9ce5ca",
+      "model.safetensors": "020afdebf2762b29fcaf286629a96c3b3b65af241f6a08226b1cfee60a21def6",
+      "modules.json": "c6e29747481e8b5dd2b58401966aeac910de39092f90cda9a704b1545f902b04",
+      "sentence_bert_config.json": "948201d8329907aae938fa62f9ceeed53f5694dacc2b87b9f3b78b37ee986529",
+      "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+      "special_tokens_map.json": "06e405a36dfe4b9604f484f6a1e619af1a7f7d09e34a8555eb0b77b66318067f",
+      "tokenizer.json": "62c24cdc13d4c9952d63718d6c9fa4c287974249e16b7ade6d5a85e7bbb75626",
+      "tokenizer_config.json": "efb5c0d09722e5fe59a462cd2a9976ee216d55b037597d997cd3fe833216da15"
+    }
+  },
+  "data": {
+    "dev_path": "eval/dev.json",
+    "dev_sha256": "8a3d7b8d9eac447c70489ff0b95ef916b84058228bd505ed4058578b2e6d748a",
+    "lock_path": "eval/dev.lock.json",
+    "documents": {
+      "firm-faq": "ca06180a35c8092149c0b6af41e85ba5cd4a79ac119ec7a34333acc803454974",
+      "firm-policy": "fa6f558186292513c47b7dbd2fe97a34a8e66efc9892b8b271d38b24b1738576"
+    }
+  },
+  "settings": {
+    "tokenizer": "bigram-v1",
+    "candidate_limit": 20,
+    "limit": 5,
+    "rrf_k": 60,
+    "weights": {
+      "bm25": 1.0,
+      "vector": 1.0
+    },
+    "pool": 5,
+    "coverage_min": 0.5,
+    "scorer": "e5-cosine",
+    "compare_repeat": 3
+  }
+}

@@ -1,0 +1,7 @@
+# 원문 바이트의 SHA-256이 버전이므로, 고정 해시로 참조하는 fixture는 OS와 관계없이 LF로 체크아웃한다.
+# (tests/fixtures/legacy_schema.sql·tests/test_index_lifecycle.py는 앞의 두 파일, eval/dev.json·eval/dev.lock.json은 eval 파일의 해시를 고정값으로 쓴다)
+tests/fixtures/synthetic_ko_8.txt text eol=lf
+examples/demo.txt text eol=lf
+eval/corpus/*.txt text eol=lf
+eval/dev.json text eol=lf
+eval/dev.lock.json text eol=lf

@@ -1,0 +1,215 @@
+{
+  "schema": "consili-dev-eval/v1",
+  "set": "dev",
+  "synthetic": true,
+  "note": "개발 평가 10문항(답변 가능 8, 근거 없음 2). 가상 문서 기반. 색인 대상이 아니다. 최종 eval/test.json 20문항과 별개이며 그 파일은 열람·사용하지 않는다.",
+  "hit_rule": "답변 가능 문항에서 상위 5개 근거 중 하나라도 evidence의 (doc_id, line)과 같고 version이 documents의 sha256과 같으면 적중. Hit@5 = 적중 수 / 8.",
+  "documents": [
+    {
+      "doc_id": "firm-policy",
+      "path": "eval/corpus/firm_records_policy.txt",
+      "sha256": "fa6f558186292513c47b7dbd2fe97a34a8e66efc9892b8b271d38b24b1738576",
+      "lines": 15
+    },
+    {
+      "doc_id": "firm-faq",
+      "path": "eval/corpus/firm_records_faq.txt",
+      "sha256": "ca06180a35c8092149c0b6af41e85ba5cd4a79ac119ec7a34333acc803454974",
+      "lines": 9
+    }
+  ],
+  "questions": [
+    {
+      "id": "D01",
+      "question": "문서 내용을 바꿨을 때 새 판은 며칠 안에 등록해야 하나요?",
+      "answerable": true,
+      "key_facts": [
+        "담당 변호사가 3영업일 이내에 새 판을 등록한다",
+        "변경 사유를 기록한다"
+      ],
+      "evidence": [
+        {
+          "doc_id": "firm-policy",
+          "line": 4,
+          "anchor": "3영업일 이내에 새 판을 등록",
+          "excerpt": "제3조(개정 등록) 문서를 개정하면 담당 변호사는 3영업일 이내에 새 판을 등록하고 변경 사유를 기록한다."
+        }
+      ],
+      "confusion": "개정(내용 변경) 조건. 폐기 관련 조항(제8·10·13조)과 혼동 금지"
+    },
+    {
+      "id": "D02",
+      "question": "개정 후 예전 판은 삭제되나요?",
+      "answerable": true,
+      "key_facts": [
+        "삭제하지 않는다",
+        "\"대체됨\"으로 표시해 열람 전용으로 보관한다"
+      ],
+      "evidence": [
+        {
+          "doc_id": "firm-policy",
+          "line": 5,
+          "anchor": "삭제하지 않고",
+          "excerpt": "제4조(이전 판의 처리) 개정으로 대체된 이전 판은 삭제하지 않고 \"대체됨\"으로 표시하여 열람 전용으로 보관한다."
+        },
+        {
+          "doc_id": "firm-faq",
+          "line": 3,
+          "anchor": "지워지지 않습니다",
+          "excerpt": "답변: 지워지지 않습니다. 이전 판은 \"대체됨\"으로 표시되어 열람만 할 수 있습니다."
+        }
+      ],
+      "confusion": "대체된 판은 보관, 폐기된 문서는 복구 불가(제13조)와 혼동 금지"
+    },
+    {
+      "id": "D03",
+      "question": "대체됨으로 표시된 옛 판을 소송 서면에 인용해도 되나요?",
+      "answerable": true,
+      "key_facts": [
+        "인용할 수 없다"
+      ],
+      "evidence": [
+        {
+          "doc_id": "firm-policy",
+          "line": 6,
+          "anchor": "인용할 수 없다",
+          "excerpt": "제5조(대체된 판의 인용) \"대체됨\"으로 표시된 판은 의견서나 소송 서면에 인용할 수 없다."
+        }
+      ],
+      "confusion": "열람 가능(제4조)과 인용 불가(제5조)를 구분"
+    },
+    {
+      "id": "D04",
+      "question": "이미 폐기된 문서를 되살려 달라는 요청을 받으면 어떻게 하나요?",
+      "answerable": true,
+      "key_facts": [
+        "복구하지 않는다",
+        "폐기 목록 사본을 제공한다"
+      ],
+      "evidence": [
+        {
+          "doc_id": "firm-policy",
+          "line": 14,
+          "anchor": "복구하지 않으며",
+          "excerpt": "제13조(폐기된 문서의 복구 요청) 폐기된 문서는 복구하지 않으며, 복구 요청을 받으면 폐기 목록 사본을 제공한다."
+        }
+      ],
+      "confusion": "폐기 조건. 개정으로 대체된 판(제4조, 보관됨)과 혼동 금지. 제3조와 제13조 번호 혼동 주의"
+    },
+    {
+      "id": "D05",
+      "question": "소송이 아직 진행 중인 사건 문서는 보존기간이 끝나면 폐기하나요?",
+      "answerable": true,
+      "key_facts": [
+        "폐기하지 않는다(폐기 보류)"
+      ],
+      "evidence": [
+        {
+          "doc_id": "firm-policy",
+          "line": 10,
+          "anchor": "보존기간이 끝나도 폐기하지 않는다",
+          "excerpt": "제9조(폐기 보류) 소송이 계속 중이거나 수사기관의 보존 요청이 있는 문서는 보존기간이 끝나도 폐기하지 않는다."
+        }
+      ],
+      "confusion": "일반 폐기 승인(제8조)보다 보류 조건(제9조)이 우선"
+    },
+    {
+      "id": "D06",
+      "question": "자문 사건 문서는 몇 년 동안 보존하나요?",
+      "answerable": true,
+      "key_facts": [
+        "자문 종료일부터 5년"
+      ],
+      "evidence": [
+        {
+          "doc_id": "firm-policy",
+          "line": 8,
+          "anchor": "자문 종료일부터 5년",
+          "excerpt": "제7조(자문 문서의 보존기간) 자문 사건 문서의 보존기간은 자문 종료일부터 5년으로 한다."
+        }
+      ],
+      "confusion": "소송 사건 문서 10년(제6조)과 혼동 금지"
+    },
+    {
+      "id": "D07",
+      "question": "폐기 목록은 몇 년간 보관해야 하나요?",
+      "answerable": true,
+      "key_facts": [
+        "20년간 보관한다"
+      ],
+      "evidence": [
+        {
+          "doc_id": "firm-policy",
+          "line": 11,
+          "anchor": "20년간 보관",
+          "excerpt": "제10조(폐기 기록) 문서를 폐기하면 폐기 목록에 문서 번호, 폐기일, 승인자를 기록하고 그 목록을 20년간 보관한다."
+        },
+        {
+          "doc_id": "firm-faq",
+          "line": 7,
+          "anchor": "20년간 보관",
+          "excerpt": "답변: 폐기 목록은 20년간 보관합니다."
+        }
+      ],
+      "confusion": "문서 자체의 보존기간(10년·5년)과 폐기 목록 보관기간(20년)을 구분"
+    },
+    {
+      "id": "D08",
+      "question": "보존기간이 지난 문서는 누구의 승인을 받아 폐기하나요?",
+      "answerable": true,
+      "key_facts": [
+        "문서관리책임자의 승인",
+        "자동 폐기되지 않는다"
+      ],
+      "evidence": [
+        {
+          "doc_id": "firm-policy",
+          "line": 9,
+          "anchor": "문서관리책임자의 승인",
+          "excerpt": "제8조(폐기 승인) 보존기간이 끝난 문서는 문서관리책임자의 승인을 받아 폐기한다."
+        },
+        {
+          "doc_id": "firm-faq",
+          "line": 5,
+          "anchor": "문서관리책임자의 승인",
+          "excerpt": "답변: 자동으로 폐기되지 않습니다. 문서관리책임자의 승인을 받아야 폐기할 수 있습니다."
+        }
+      ],
+      "confusion": "외부 반출 승인자(담당 파트너, 제11조)와 혼동 금지"
+    },
+    {
+      "id": "N01",
+      "question": "외부로 반출한 원본 문서는 며칠 안에 반납해야 하나요?",
+      "answerable": false,
+      "absence_reason": "제11조는 반출 전 담당 파트너의 사전 서면 승인만 정하고 반납 기한은 어느 문서에도 없다.",
+      "near_miss": [
+        {
+          "doc_id": "firm-policy",
+          "line": 12,
+          "anchor": "사전 서면 승인",
+          "excerpt": "제11조(외부 반출) 원본 문서를 사무실 밖으로 반출하려면 담당 파트너의 사전 서면 승인을 받아야 한다."
+        }
+      ]
+    },
+    {
+      "id": "N02",
+      "question": "문서관리책임자는 누가 어떤 절차로 지정하나요?",
+      "answerable": false,
+      "absence_reason": "문서관리책임자는 제8·14조와 FAQ에 승인·신고 대상으로만 나오며 지정 주체·절차는 어느 문서에도 없다.",
+      "near_miss": [
+        {
+          "doc_id": "firm-policy",
+          "line": 9,
+          "anchor": "문서관리책임자의 승인",
+          "excerpt": "제8조(폐기 승인) 보존기간이 끝난 문서는 문서관리책임자의 승인을 받아 폐기한다."
+        },
+        {
+          "doc_id": "firm-policy",
+          "line": 15,
+          "anchor": "문서관리책임자에게 신고",
+          "excerpt": "제14조(분실 신고) 문서를 분실하면 그 사실을 안 사람은 24시간 이내에 문서관리책임자에게 신고한다."
+        }
+      ]
+    }
+  ]
+}
